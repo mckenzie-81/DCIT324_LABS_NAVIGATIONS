@@ -1,17 +1,10 @@
 import { View, Text } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import WelcomeScreen from '../screens/WelcomeScreen';
+import DrawerNavigator from './DrawerNavigator';
 
 const Stack = createNativeStackNavigator();
 
-// replace this with the Drawer in next stage (Stage 2)
-function MainPlaceholder() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Main placeholder — Drawer goes here</Text>
-    </View>
-  );
-}
 
 export default function RootStack() {
   return (
@@ -23,7 +16,7 @@ export default function RootStack() {
       />
       <Stack.Screen
         name="Main"
-        component={MainPlaceholder}
+        component={DrawerNavigator}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>
