@@ -1,13 +1,23 @@
-import { View, Text } from 'react-native';
+import { View, Text, Button } from 'react-native';
+import { useProfile } from '../context/ProfileContext';
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ navigation }) {
+  const { profile } = useProfile();
+
   return (
     <View style={{ padding: 16 }}>
       <Text style={{ fontSize: 20, marginBottom: 12 }}>Profile</Text>
-      <Text>Name: Richard Bright Asiedu-Bentum</Text>
-      <Text>Index Number: 22039641</Text>
-      <Text>Programme: BSc Information Technology</Text>
-      <Text>Level: 300</Text>
+      <Text>Name: {profile.name}</Text>
+      <Text>Index Number: {profile.indexNumber}</Text>
+      <Text>Programme: {profile.programme}</Text>
+      <Text>Level: {profile.level}</Text>
+      <Text>Bio: {profile.bio}</Text>
+      <View style={{ marginTop: 24 }}>
+        <Button
+          title="Edit Profile"
+          onPress={() => navigation.navigate('EditProfile', { ...profile })}
+        />
+      </View>
     </View>
   );
 }
